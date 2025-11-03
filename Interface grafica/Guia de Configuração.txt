@@ -1,0 +1,71 @@
+Guia de Configuração do Ambiente para o Projeto
+Este guia contém as instruções necessárias para configurar o banco de dados e o ambiente local para executar a aplicação Java corretamente.
+
+Softwares Necessários
+XAMPP: Usado para iniciar o servidor de banco de dados MySQL.
+
+Link para download: https://www.apachefriends.org/pt_br/index.html
+
+MySQL Workbench: Usado para criar e gerenciar o banco de dados.
+
+Link para download: https://www.mysql.com/products/workbench/
+
+Passo a Passo da Configuração
+1. Iniciar o Servidor MySQL com XAMPP
+Após instalar o XAMPP, abra o Painel de Controle do XAMPP (XAMPP Control Panel).
+
+Clique em "Start" ao lado do módulo Apache.
+
+Clique em "Start" ao lado do módulo MySQL.
+
+Certifique-se de que ambos os módulos estão em execução (geralmente destacados em verde) e que o MySQL está rodando na porta 3306, como mostrado na imagem:
+
+2. Criar o Banco de Dados no MySQL Workbench
+Abra o MySQL Workbench e crie uma nova conexão com o seu banco de dados local.
+
+Use as seguintes credenciais (padrão do XAMPP):
+
+Hostname: 127.0.0.1 (ou localhost)
+
+Port: 3306
+
+Username: root
+
+Password: (deixe em branco)
+
+Após se conectar, abra uma nova janela de script (Query).
+
+Copie, cole e execute o código SQL abaixo para criar o banco de dados e a tabela necessários:
+
+SQL
+
+CREATE DATABASE cadastro;
+
+USE cadastro;
+
+CREATE TABLE pessoa (
+    id INT PRIMARY KEY auto_increment,
+    nome Varchar(100),
+    email varchar(100)
+);
+Isso irá criar o banco cadastro e a tabela pessoa que a aplicação Java utilizará.
+
+3. Verificar a Conexão no Java
+Antes de executar a aplicação Java, é crucial verificar se os dados de conexão no código-fonte estão corretos. Baseado na estrutura do seu projeto, o arquivo que você deve verificar é:
+
+Pacote: dao
+
+Arquivo: Conexao.java
+
+Abra o arquivo Conexao.java e garanta que as variáveis de conexão (URL, usuário e senha) estão configuradas para o banco XAMPP:
+
+URL do JDBC: jdbc:mysql://localhost:3306/cadastro
+
+Usuário: root
+
+Senha: (deixe em branco)
+
+4. Executar a Aplicação
+Com o XAMPP rodando (Apache e MySQL) e o arquivo Conexao.java verificado, você já pode compilar e executar o projeto Java.
+
+O arquivo principal para iniciar a interface gráfica é provavelmente o TelaCadastro.java (no pacote view) ou o App.java. Ao executá-lo, a tela da aplicação deverá aparecer:

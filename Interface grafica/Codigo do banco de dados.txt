@@ -1,0 +1,9 @@
+CREATE DATABASE cadastro;
+
+USE cadastro;
+
+CREATE TABLE pessoa (
+id INT PRIMARY KEY auto_increment,
+nome Varchar(100),
+email varchar(100)
+);
